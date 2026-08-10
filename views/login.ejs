@@ -1,0 +1,35 @@
+<%-include('layouts/header') -%>
+<%-include('layouts/nav') -%>
+
+  
+  <section class="w100">
+   
+    <form name="loginform" method="Post" action="/login">
+      <label>UseName</label>
+      <input id="uname" placeholder="Enter UserName" type="text" name="uname"><br/>
+
+      <label>Password</label>
+      <input id="pass" type="password" name="pass">
+
+
+      <input type="submit" value="Submit">
+      <input type="reset" value="Reset">
+      <p id="errors">
+
+        <% if(typeof errorInfo != 'undefined'){
+          for(var err of errorInfo ){%>
+            <h3>  <%=err.msg%>   </h3>
+          <%}
+        } %>
+
+      </p>
+    </form>  
+</section>
+
+
+<%-include('layouts/footer') -%>
+
+
+
+
+

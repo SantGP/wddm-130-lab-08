@@ -1,0 +1,30 @@
+<%-include('layouts/header') -%>
+<%-include('layouts/nav') -%>
+
+<main>
+    <% if (typeof orders != 'undefined'){%>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <%for( order of orders){%>
+                <tr>
+                    <td><%=order.name%></td>
+                    <td><%=order.email%></td>
+                    <td><a href="/admin/update/<%=order._id%>">Update</a></td>
+                    <td><a href="/admin/delete/<%=order._id%>">Delete</a></td>
+                </tr>
+                <%}%>
+            </tbody>
+            </table>
+        <%}%>
+    
+</main>
+
+<%-include('layouts/footer') -%>
